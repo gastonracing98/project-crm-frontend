@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRM Proyectos</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+</head>
+<body id="body">
+  <header id="header">
+    <a href="#/">
+      <img src="./Assets/crm-logo.png" alt="Logo crm" id = "logo-crm">
+    </a>
+    <div id="search-header"></div>
+    <nav>
+      <a href="#/" data-link>Inicio</a>
+      <a href="#/proyectos/nuevo" data-link>Crear Proyecto</a>
+      <span><i class="fa-solid fa-circle-user logo-user"></i></span>
+    </nav>
+  </header>
+  <!--<div id="login-view"></div><!-->
+
+  <div id="layout">
+    <div id="sidebar" class="sidebar hidden"></div>
+    <main id="app"></main>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</body>
+
+
+
+</div>
+</html>

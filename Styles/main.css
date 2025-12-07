@@ -1,0 +1,605 @@
+/*GLOBAL*/
+*{
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+}
+
+
+#logo-crm{
+  height: 5rem;
+  border-radius: 5rem;
+}
+
+#header h1 {
+  margin: 0;
+}
+
+nav {
+  margin-top: 0.5rem;
+}
+
+nav a {
+  color: #ddd;
+  margin-right: 1rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.logo-user{
+  cursor: pointer;
+  font-size: 3rem;
+}
+
+.container, main {
+  padding: 1.5rem;
+}
+
+.grid {
+
+  display: grid;
+  /*grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));*/
+  gap: 1rem;
+  margin-top: 1rem;
+    grid-template-columns: 1fr; /* Una sola columna para el contenedor */
+
+  /*PRUEBA*/
+  /*grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));*/
+
+}
+#title{
+  background-color: #F0B841;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.card {
+  display: grid;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  /*grid-template-columns: repeat(7,minmax(100px, 1fr));*/
+  grid-template-columns: 2.5fr 1fr  3fr 1fr 1fr 1.5fr 1.5fr;
+  overflow: hidden; /* Evita que el contenido se salga */
+  transition: all 0.2s ease;
+
+
+}
+.card:hover {
+  background-color: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.card > * {
+  padding: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Para la descripción, permitimos que se expanda */
+.card p:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+  min-width: 200px; /* Ancho mínimo para la descripción */
+}
+#table-project {
+  display: grid;
+  grid-template-columns: 1fr 10fr;
+}
+/*Create project*/
+#formContainer{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+}
+
+
+#formContainer div,label{
+  display:  grid;
+  grid-template-columns: 1fr 3fr;
+}
+
+#formContainer div label input{
+  width:  auto;
+  height: 2rem;
+  font-size: 15px;
+  border-radius: 3px;
+}
+
+button{
+  width: 7rem;
+  height: 3rem;
+}
+
+/*==============ver detalles===============*/
+/* Modal base */
+
+/* Oculto por defecto */
+.hidden {
+  display: none;
+}
+
+
+/* Botón cerrar */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Estilo para el modal de detalles */
+.project-details {
+  display: grid;
+  grid-column: 1 / -1;
+  background: #d8d8d8;
+  border-radius: 0 0 8px 8px;
+  margin-top: -0.5rem;
+  border-left: 4px solid #F0B841;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  grid-template-columns: 1.5fr 1.5fr 1fr;
+  grid-template-rows: 1.3fr 1.3fr 2fr;
+  grid-template-areas: 
+    "info-project info-project info-user"
+    "info-project info-project info-user"
+    "steps steps steps"
+  ;
+
+}
+
+
+#project-detail, .steps-container, .user-info{
+  margin: 0.5rem;
+  background: #ffffff;
+  border: 1rem solid rgb(255, 255, 255);
+  border-radius: 0.7rem;
+
+}
+#project-detail{
+  display: grid;
+  grid-area: info-project;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  /*grid-template-areas: 
+    "title title title price"
+    "status status opt opt"
+    "area type day day"
+    "description description description"
+  ;*/
+}
+
+.steps-container{
+  grid-area: steps;
+}
+
+.user-info{
+  display: grid;
+  grid-area: info-user;
+  grid-template-rows: 3rem 1.5rem 3rem 1.5rem 1.5rem;
+
+}
+#project-detail h2{
+  grid-column: 1/4;
+}
+
+.project-price{
+  grid-column: 4/5;
+  grid-row: 1/2;
+  justify-self: end;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+
+.parrafo-status{
+  grid-column:1/2 ;
+  grid-row: 2/3;
+}
+.project-status{
+  grid-column: 1/2 ;
+  grid-row:3/4 ;
+}
+.project-area{
+  grid-column: 1/2;
+  grid-row: 4/5 ;
+}
+.project-type{
+  grid-column: 2/3;
+  grid-row: 4/5;
+}
+.project-duration{
+  grid-column: 3/4;
+  grid-row: 4/5;
+}
+.project-description{
+  grid-column: 1/5 ;
+  grid-row: 5/6 ;
+}
+.project-budget{
+  grid-column: 4/5;
+  justify-self: end;
+}
+
+.subtitle{
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.name-user {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.text-norelevant{
+  color: #888479;
+}
+.text-relevant{
+  font-weight: bold;
+}
+
+.details-content {
+  display: grid;
+  gap: 1rem;
+}
+.details-content h4 {
+  margin: 0.5rem 0;
+  color: #333;
+}
+.details-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.details-content li {
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.error-message {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.project-detail-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/*======================================*/
+
+/*========================SIDE BAR=====================*/
+/* El área principal ocupará todo el espacio restante */
+#layout {
+  display: flex;
+  transition: all 0.3s ease;
+}
+
+#sidebar {
+  background-color: #e3e3e3;
+  padding: 10px;
+  transition: margin-left 0.3s ease;
+  width: 16%;
+  height: 100vh;
+  position: relative;
+}
+
+
+
+#app {
+  flex-grow: 1;
+  transition: margin-left 0.3s ease;
+}
+
+
+.toggle-btn {
+  background-color: #695670;
+  color: white;
+  border: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
+/* Ubicar dentro del header */
+#header {
+  display: grid;
+  align-items: center;
+  background: #695670;
+  color: white;
+  padding: 1rem;
+  grid-template-columns: 9rem 6rem 0.5fr 1fr 1fr 1fr;
+}
+#header nav{
+  grid-column: 6/7;
+  justify-self: end;
+}
+#header a{
+  grid-column: 2/3;
+}
+#toggleSidebar{
+  grid-column: 1/2;
+}
+#search-header{
+  grid-column: 4/6;
+  
+}
+#searchInput{
+  width: 1rem;
+  flex: 1;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  outline: none;
+}
+.search-bar button{
+  background: #b9ac7e;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.search-bar button:hover{
+    background: #0056b3;
+}
+
+
+
+
+/*===================================================*/
+
+/*=================barra de búsqueda====================*/
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters-container {
+  width: 200px;
+  border-right: 1px solid #ccc;
+  padding-right: 1rem;
+}
+
+
+
+/*======================================================*/
+
+
+/*=================APPROVAL====================*/
+
+.approval-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
+}
+
+.approval-card input {
+  margin: 4px 0;
+  width: 100%;
+  padding: 5px;
+}
+
+
+/*======================================================*/
+/* Estilos para el detalle del proyecto */
+.detalle-proyecto {
+  grid-column: 1 / -1;
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 0 0 8px 8px;
+  margin-top: -0.5rem;
+  border-left: 4px solid #F0B841;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.detalle-proyecto h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.detalle-proyecto strong {
+  color: #555;
+  margin-right: 0.5rem;
+}
+
+.steps-container h4 {
+  margin-bottom: 1rem;
+  color: #333;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.error-message {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ==========botón logOut===========*/
+.oculto {
+  display: none;
+}
+.logo-user div{
+  display: flex;
+  background-color: #333;
+  position: absolute;
+  transform: translate(50px, 11px) translate(-100%, 0px);
+}
+#button-logOut{
+  height: auto;
+  width: 7rem;
+}
+.logo-user div i{
+  padding: 0.4rem;
+  background-color: #8f8d8d;
+  border-radius: 3rem;
+}
+
+
+
+.hidden {
+  display: none !important;;
+}
+
+
+
+/*LOGIN*/
+#login-view{
+  height: 100vh;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+
+#login-card{
+  display: flex;
+  justify-content: center;
+  background-color: #96907C;
+  height: 40vh;
+  width: 90vh;
+  border-radius: 2.5rem;
+}
+#login-card div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  
+}
+#logo-inicioSesion{
+  margin-bottom: 1rem;
+}
+
+
+#login-view img{
+  /*margin-left: 20vh;*/
+  height: 6rem;
+  width: auto;
+  border-radius: 3rem;
+}
+
+#formContainer{
+  width: 50vh;
+  padding-top: 1rem;
+}
+
+
+#userForm div select{
+  height: 3rem;
+  font-size: 1.3rem;
+  width: 25rem;
+}
+#userForm button{
+  border-radius: 1.5rem;
+
+  margin-left: 7.3rem;
+  background-color: #476B67;
+  color: #e6e6e6;
+  border: none;
+  font-size: 1rem;
+}
+#login-card div p{
+  font-size: 2.5rem;
+}
+
+
+.steps-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+}
+.steps-container h4{
+  align-self: start;
+}
+.status-steps{
+  height: 8rem;
+  align-content: center;
+  display: grid;
+  grid-auto-flow: column;        /* flujo en columnas */
+  grid-auto-columns: 20rem;      /* ancho fijo por paso */
+  overflow-x: auto;             /* permite el scroll horizontal */
+  grid-template-rows: 0.2fr 1fr;
+  
+}
+
+/*styles de los pasos tracking o timeline*/
+.circulo {
+  width: 30px;
+  height: 30px;
+  background-color: #007bff;
+  border-radius: 50%;
+  
+}
+.ver-mas {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: block;
+  margin: 5px auto 0;
+}
+.linea {
+  height: 4px;
+  background-color: #007bff;
+  width: 100px;
+  
+}
+.time-line{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
